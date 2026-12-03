@@ -1,978 +1,694 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hỗ Trợ Sự Cố ATM - VietinBank Chi Nhánh Cần Thơ</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- QRCode.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        vtb: {
-                            blue: '#005596',
-                            dark: '#003865',
-                            light: '#E6F0F8',
-                            red: '#D71920',
-                            redDark: '#A81016',
-                            cyan: '#00AEEF'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            background-color: #F1F5F9;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .vtb-gradient {
-            background: linear-gradient(135deg, #003865 0%, #005596 65%, #0072BC 100%);
-        }
-        .issue-card.active {
-            border-color: #005596;
-            background-color: #E6F0F8;
-            box-shadow: 0 4px 12px rgba(0, 85, 150, 0.12);
-        }
-        .issue-card.active .check-badge {
-            opacity: 1;
-            transform: scale(1);
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #f1f5f9;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 9999px;
-        }
-    </style>
-</head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietinBank Chi nhánh Cần Thơ - Hỗ trợ sự cố ATM</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    :root {
+      --vtb-blue: #004c97;
+      --vtb-blue-dark: #003366;
+      --vtb-red: #d9232e;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+      --text: #162230;
+      --muted: #5a6a7e;
+      --border: #d9e2ec;
+      --accent-bg: #eef5fc;
+    }
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 transform -translate-y-4 w-[92%] max-w-md">
-        <div class="bg-slate-900/95 backdrop-blur-md text-white px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-slate-700">
-            <div id="toast-icon" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-            </div>
-            <div class="text-sm font-medium leading-snug" id="toast-message">Đã sao chép nội dung!</div>
-        </div>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--vtb-blue-dark), var(--vtb-blue));
+      color: #fff;
+      border-radius: 16px;
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(0, 76, 151, 0.16);
+    }
+
+    .header-brand {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      opacity: 0.9;
+      font-weight: 600;
+    }
+
+    .header h1 {
+      margin: 4px 0 6px;
+      font-size: 24px;
+      line-height: 1.25;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(16, 24, 40, 0.04);
+    }
+
+    .atm-badge {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--vtb-blue);
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .atm-title {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .atm-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--vtb-blue-dark);
+    }
+
+    .issue-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .issue-btn {
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .issue-btn.active {
+      border-color: var(--vtb-blue);
+      background: var(--accent-bg);
+      color: var(--vtb-blue-dark);
+      font-weight: 700;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="tel"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    .preview-box {
+      background: #f8fafc;
+      border: 1px dashed #9fb3c8;
+      border-radius: 10px;
+      padding: 12px;
+      white-space: pre-line;
+      font-size: 14px;
+      margin: 12px 0 10px;
+    }
+
+    .paste-hint {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 11px;
+      background: var(--vtb-blue);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      padding: 10px 14px;
+      border: 1px solid var(--vtb-blue);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--vtb-blue);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-note {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--vtb-blue-dark);
+      min-height: 20px;
+    }
+
+    .alert-box {
+      background: #fff1f2;
+      border: 1.5px solid #fda4af;
+      border-left: 5px solid var(--vtb-red);
+      color: #881337;
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 8px 4px 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .admin-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .qr-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+      text-align: center;
+    }
+
+    .qr-box {
+      display: flex;
+      justify-content: center;
+      padding: 8px;
+      background: #fff;
+    }
+
+    .qr-code-label {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--vtb-blue-dark);
+    }
+
+    .qr-loc-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="header-brand">Ngân hàng TMCP Công Thương Việt Nam</div>
+      <h1>VietinBank Chi nhánh Cần Thơ</h1>
+      <p>Hệ thống tiếp nhận và hỗ trợ sự cố máy ATM</p>
     </div>
 
-    <!-- Top Brand Header -->
-    <header class="vtb-gradient text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-3xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-3">
-                <!-- Stylized VietinBank Emblem -->
-                <div class="w-10 h-10 rounded-xl bg-white flex flex-col items-center justify-center shadow-inner shrink-0 p-1">
-                    <div class="w-6 h-3.5 bg-vtb-blue rounded-t-sm relative flex items-center justify-center">
-                        <div class="w-2 h-2 bg-white"></div>
-                    </div>
-                    <div class="w-6 h-2 bg-vtb-red rounded-b-full mt-0.5"></div>
-                </div>
-                <div>
-                    <div class="flex items-center gap-1.5">
-                        <span class="font-extrabold tracking-tight text-lg leading-none">VietinBank</span>
-                        <span class="text-[11px] font-semibold bg-white/15 px-2 py-0.5 rounded-full text-sky-100">CN Cần Thơ</span>
-                    </div>
-                    <p class="text-xs text-sky-100/90 mt-1 font-medium">Hệ thống Tiếp nhận Hỗ trợ ATM</p>
-                </div>
-            </div>
+    <!-- GIAO DIỆN KHÁCH HÀNG -->
+    <div id="customerView">
+      <div class="card">
+        <div id="atmBadge" class="atm-badge">Số máy ATM: ---</div>
+        <h2 id="atmLocation" class="atm-title">Đang tải thông tin máy ATM...</h2>
+        <p id="atmHubText" class="atm-sub"></p>
+        <p id="atmWarningNote" class="atm-sub hidden" style="color: var(--vtb-red); margin-top: 6px;"></p>
+      </div>
 
-            <!-- Mode Switcher (Customer vs Staff Admin) -->
-            <div class="flex bg-vtb-dark/60 p-1 rounded-xl border border-white/15">
-                <button id="btn-tab-customer" onclick="switchMode('customer')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-vtb-dark shadow-sm flex items-center gap-1.5">
-                    <i data-lucide="headset" class="w-3.5 h-3.5"></i>
-                    <span>Hỗ trợ KH</span>
-                </button>
-                <button id="btn-tab-admin" onclick="switchMode('admin')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-sky-100 hover:text-white flex items-center gap-1.5">
-                    <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
-                    <span>Quản trị QR</span>
-                </button>
-            </div>
-        </div>
-    </header>
+      <div class="card">
+        <div class="step-title">1. Chọn sự cố gặp phải</div>
+        <div id="issueList" class="issue-grid"></div>
+      </div>
 
-    <!-- ========================================== -->
-    <!-- VIEW 1: CUSTOMER SUPPORT PORTAL            -->
-    <!-- ========================================== -->
-    <main id="view-customer" class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 space-y-4">
-        
-        <!-- ATM Identification Card -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-            <div class="bg-vtb-light/80 px-4 py-2.5 border-b border-vtb-blue/10 flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2 text-vtb-dark font-bold text-xs uppercase tracking-wider">
-                    <i data-lucide="landmark" class="w-4 h-4 text-vtb-blue"></i>
-                    <span>Thông tin trụ ATM đang giao dịch</span>
-                </div>
-                <span id="badge-unit" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-vtb-blue text-white">
-                    Hội sở CN Cần Thơ
-                </span>
-            </div>
+      <div class="card">
+        <div class="step-title">2. Nhập số điện thoại liên hệ và gửi báo cáo</div>
+        <label for="phoneInput">Số điện thoại của bạn</label>
+        <input id="phoneInput" type="tel" inputmode="numeric" placeholder="Ví dụ: 0912345678" />
 
-            <div class="p-4 space-y-3">
-                <!-- Machine Selector Dropdown (for testing / manual change) -->
-                <div>
-                    <label for="atm-select" class="block text-xs font-semibold text-slate-500 mb-1">
-                        Chọn hoặc xác nhận đúng số máy ATM trên tem:
-                    </label>
-                    <div class="relative">
-                        <select id="atm-select" onchange="handleAtmChange(this.value)" class="w-full appearance-none bg-slate-50 border border-slate-300 text-slate-900 text-sm font-semibold rounded-xl px-3.5 py-2.5 pr-10 focus:outline-none focus:ring-2 focus:ring-vtb-blue focus:border-vtb-blue transition">
-                            <!-- Populated by JS -->
-                        </select>
-                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    </div>
-                </div>
+        <div id="messagePreview" class="preview-box"></div>
 
-                <!-- Highlighted ATM Info Grid -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 flex items-start gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-vtb-blue/10 text-vtb-blue flex items-center justify-center shrink-0 mt-0.5">
-                            <i data-lucide="cpu" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <div class="text-[11px] font-medium text-slate-500">Số máy ATM</div>
-                            <div id="display-atm-id" class="text-base font-extrabold text-vtb-dark tracking-tight">82000001</div>
-                        </div>
-                    </div>
+        <p class="paste-hint">
+          Nội dung trên sẽ tự sao chép khi bấm gửi — sang Zalo bạn chỉ cần <strong>Dán (Paste)</strong> và gửi ngay.
+        </p>
 
-                    <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 flex items-start gap-2.5">
-                        <div class="w-8 h-8 rounded-lg bg-vtb-red/10 text-vtb-red flex items-center justify-center shrink-0 mt-0.5">
-                            <i data-lucide="map-pin" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <div class="text-[11px] font-medium text-slate-500">Địa điểm đặt máy</div>
-                            <div id="display-atm-location" class="text-sm font-bold text-slate-800 leading-snug">Cổng C Đại học Cần Thơ</div>
-                        </div>
-                    </div>
-                </div>
+        <button id="sendZaloBtn" type="button" class="btn-primary">Gửi báo sự cố qua Zalo</button>
+        <div id="actionStatus" class="status-note"></div>
+      </div>
 
-                <div class="bg-sky-50/80 border border-sky-200/70 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs">
-                    <div class="flex items-center gap-2 text-vtb-dark">
-                        <i data-lucide="shield-check" class="w-4 h-4 text-vtb-blue shrink-0"></i>
-                        <span>Đầu mối tiếp nhận: <strong id="display-hub-name">Tổ trực ATM - Hội sở Chi nhánh</strong></span>
-                    </div>
-                </div>
-            </div>
-        </section>
+      <div class="alert-box">
+        <strong>CẢNH BÁO BẢO MẬT:</strong> Tuyệt đối không cung cấp mã PIN thẻ, mã OTP, mật khẩu ngân hàng điện tử hoặc chuyển tiền theo yêu cầu qua tin nhắn/điện thoại.
+      </div>
+    </div>
 
-        <!-- Step 1: Select Issue Type -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-                <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-full bg-vtb-blue text-white text-xs flex items-center justify-center font-bold">1</span>
-                    <span>Chọn sự cố bạn đang gặp phải</span>
-                </h2>
-                <span class="text-[11px] text-vtb-red font-semibold">* Bắt buộc</span>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="issue-grid">
-                <button type="button" onclick="selectIssue('Nuốt thẻ / Thẻ bị giữ lại trong máy')" class="issue-card active relative text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-vtb-blue/50 transition flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-red-50 text-vtb-red flex items-center justify-center shrink-0">
-                        <i data-lucide="credit-card" class="w-5 h-5"></i>
-                    </div>
-                    <div class="pr-5">
-                        <div class="font-bold text-sm text-slate-900">Nuốt thẻ / Bị giữ thẻ</div>
-                        <div class="text-xs text-slate-500 mt-0.5">Máy không trả lại thẻ sau giao dịch</div>
-                    </div>
-                    <div class="check-badge absolute top-3 right-3 text-vtb-blue transition-all">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 fill-vtb-blue text-white"></i>
-                    </div>
-                </button>
-
-                <button type="button" onclick="selectIssue('Rút tiền không ra nhưng tài khoản bị trừ tiền')" class="issue-card relative text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-vtb-blue/50 transition flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="banknote" class="w-5 h-5"></i>
-                    </div>
-                    <div class="pr-5">
-                        <div class="font-bold text-sm text-slate-900">Rút tiền không thành công</div>
-                        <div class="text-xs text-slate-500 mt-0.5">Không nhận được tiền nhưng bị trừ số dư</div>
-                    </div>
-                    <div class="check-badge opacity-0 scale-75 absolute top-3 right-3 text-vtb-blue transition-all">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 fill-vtb-blue text-white"></i>
-                    </div>
-                </button>
-
-                <button type="button" onclick="selectIssue('Kẹt tiền / Máy báo lỗi ngừng hoạt động')" class="issue-card relative text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-vtb-blue/50 transition flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-sky-50 text-vtb-blue flex items-center justify-center shrink-0">
-                        <i data-lucide="wrench" class="w-5 h-5"></i>
-                    </div>
-                    <div class="pr-5">
-                        <div class="font-bold text-sm text-slate-900">Kẹt tiền / Lỗi máy ATM</div>
-                        <div class="text-xs text-slate-500 mt-0.5">Kẹt cửa trả tiền, treo màn hình, mất điện</div>
-                    </div>
-                    <div class="check-badge opacity-0 scale-75 absolute top-3 right-3 text-vtb-blue transition-all">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 fill-vtb-blue text-white"></i>
-                    </div>
-                </button>
-
-                <button type="button" onclick="selectIssue('Sự cố giao dịch khác tại máy ATM')" class="issue-card relative text-left p-3.5 rounded-xl border-2 border-slate-200 hover:border-vtb-blue/50 transition flex items-start gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center shrink-0">
-                        <i data-lucide="help-circle" class="w-5 h-5"></i>
-                    </div>
-                    <div class="pr-5">
-                        <div class="font-bold text-sm text-slate-900">Sự cố khác</div>
-                        <div class="text-xs text-slate-500 mt-0.5">Cần nhân viên ngân hàng hỗ trợ trực tiếp</div>
-                    </div>
-                    <div class="check-badge opacity-0 scale-75 absolute top-3 right-3 text-vtb-blue transition-all">
-                        <i data-lucide="check-circle-2" class="w-4 h-4 fill-vtb-blue text-white"></i>
-                    </div>
-                </button>
-            </div>
-        </section>
-
-        <!-- Step 2: Customer Contact Info -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3.5">
-            <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                <span class="w-5 h-5 rounded-full bg-vtb-blue text-white text-xs flex items-center justify-center font-bold">2</span>
-                <span>Thông tin liên hệ của bạn</span>
-            </h2>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                    <label for="customer-phone" class="block text-xs font-semibold text-slate-700 mb-1">
-                        Số điện thoại liên hệ <span class="text-vtb-red">*</span>
-                    </label>
-                    <div class="relative">
-                        <i data-lucide="phone" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="tel" id="customer-phone" oninput="updateMessagePreview()" placeholder="VD: 0912 345 678" class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-vtb-blue focus:border-vtb-blue transition">
-                    </div>
-                </div>
-
-                <div>
-                    <label for="incident-time" class="block text-xs font-semibold text-slate-700 mb-1">
-                        Thời gian xảy ra sự cố
-                    </label>
-                    <div class="relative">
-                        <i data-lucide="clock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="incident-time" oninput="updateMessagePreview()" class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-vtb-blue focus:border-vtb-blue transition">
-                    </div>
-                </div>
-            </div>
-
-            <div>
-                <label for="customer-note" class="block text-xs font-semibold text-slate-700 mb-1">
-                    Ghi chú thêm (không bắt buộc)
-                </label>
-                <input type="text" id="customer-note" oninput="updateMessagePreview()" placeholder="VD: Thẻ VietinBank, giao dịch rút 2.000.000đ..." class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-vtb-blue focus:border-vtb-blue transition">
-            </div>
-        </section>
-
-        <!-- Step 3: Standardized Message Preview & Zalo Action -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3.5">
-            <div class="flex items-center justify-between">
-                <h2 class="text-sm font-bold text-slate-800 flex items-center gap-2">
-                    <span class="w-5 h-5 rounded-full bg-vtb-blue text-white text-xs flex items-center justify-center font-bold">3</span>
-                    <span>Gửi yêu cầu qua Zalo hỗ trợ</span>
-                </h2>
-                <button type="button" onclick="copyOnly()" class="text-xs font-semibold text-vtb-blue hover:text-vtb-dark bg-vtb-light px-2.5 py-1.5 rounded-lg flex items-center gap-1.5 transition active:scale-95">
-                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                    <span>Sao chép riêng</span>
-                </button>
-            </div>
-
-            <!-- Live Message Preview Box -->
-            <div class="bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs font-mono leading-relaxed whitespace-pre-line border border-slate-700 select-all" id="message-preview"></div>
-
-            <!-- Primary CTA Button -->
-            <button type="button" onclick="copyAndOpenZalo()" class="w-full bg-[#0068FF] hover:bg-[#0055D4] active:scale-[0.99] text-white font-bold py-4 px-5 rounded-2xl shadow-lg shadow-blue-600/25 flex items-center justify-center gap-3 transition text-base">
-                <span class="bg-white text-[#0068FF] font-extrabold text-xs px-2 py-0.5 rounded-md">Zalo</span>
-                <span>Sao chép nội dung & Mở Zalo</span>
-                <i data-lucide="external-link" class="w-5 h-5"></i>
-            </button>
-
-            <p class="text-[11px] text-slate-500 text-center leading-relaxed">
-                Hệ thống tự động sao chép nội dung trên. Khi ứng dụng <strong>Zalo</strong> mở ra, bạn chỉ cần nhấn <strong>Dán (Paste)</strong> vào khung chat và bấm <strong>Gửi</strong>.
-            </p>
-        </section>
-
-        <!-- Emergency Hotline Section -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 space-y-3">
-            <div class="flex items-center gap-2 text-sm font-bold text-slate-800">
-                <i data-lucide="phone-call" class="w-4 h-4 text-vtb-red"></i>
-                <span>Gọi điện hỗ trợ khẩn cấp (Nếu không mở được Zalo)</span>
-            </div>
-
-            <div id="hotline-list" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                <!-- Populated by JS -->
-            </div>
-        </section>
-
-        <!-- Mandatory Security Warning Banner -->
-        <div class="bg-vtb-red text-white rounded-2xl p-4 shadow-md border-2 border-red-300/40 flex items-center gap-3.5">
-            <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center shrink-0">
-                <i data-lucide="shield-alert" class="w-6 h-6 text-white"></i>
-            </div>
-            <div>
-                <div class="font-extrabold text-xs sm:text-sm tracking-wide uppercase">
-                    TUYỆT ĐỐI KHÔNG CUNG CẤP MÃ PIN / MÃ OTP QUA TIN NHẮN.
-                </div>
-                <p class="text-[11px] text-red-100 mt-0.5 leading-snug">
-                    Cán bộ VietinBank không bao giờ yêu cầu mật khẩu, mã PIN thẻ, mã OTP hoặc yêu cầu chuyển tiền để xác minh sự cố.
-                </p>
-            </div>
-        </div>
-    </main>
-
-    <!-- ========================================== -->
-    <!-- VIEW 2: STAFF ADMIN & 25 QR GENERATOR      -->
-    <!-- ========================================== -->
-    <main id="view-admin" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-5">
-        
-        <!-- Intro / Instructions -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div>
-                <h1 class="text-base sm:text-lg font-extrabold text-vtb-dark flex items-center gap-2">
-                    <i data-lucide="sliders" class="w-5 h-5 text-vtb-blue"></i>
-                    <span>Cấu hình 7 Đầu mối Zalo & Xuất QR 25 Máy ATM</span>
-                </h1>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">
-                    Cập nhật link Group Zalo hoặc Zalo cá nhân trực ca cho 7 đầu mối bên dưới. Hệ thống tự động áp dụng cho toàn bộ 25 máy ATM và tạo mã QR tương ứng để in tem.
-                </p>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-                <button onclick="resetHubConfigs()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50 transition">
-                    Khôi phục mặc định
-                </button>
-                <button onclick="saveHubConfigs()" class="px-4 py-2 rounded-xl bg-vtb-blue hover:bg-vtb-dark text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
-                    <i data-lucide="save" class="w-4 h-4"></i>
-                    <span>Lưu cấu hình</span>
-                </button>
-            </div>
+    <!-- GIAO DIỆN QUẢN TRỊ (#admin) -->
+    <div id="adminView" class="hidden">
+      <div class="card">
+        <div class="admin-header-row">
+          <div>
+            <div class="atm-badge">CHẾ ĐỘ QUẢN TRỊ NỘI BỘ (#admin)</div>
+            <h2 class="atm-title" style="margin: 0;">Cấu hình kênh Zalo &amp; Tạo QR cho 25 máy ATM</h2>
+          </div>
+          <button id="exitAdminBtn" type="button" class="btn-secondary">Về trang khách</button>
         </div>
 
-        <!-- Base URL Setting for QR Generation -->
-        <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-2">
-            <label for="base-url-input" class="block text-xs font-bold text-vtb-dark">
-                Đường dẫn gốc (Domain/URL) khi xuất mã QR dán lên máy ATM:
-            </label>
-            <div class="flex flex-col sm:flex-row gap-2">
-                <input type="url" id="base-url-input" oninput="renderAllQRCodes()" class="flex-1 bg-white border border-sky-300 rounded-xl px-3.5 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-vtb-blue">
-                <span class="text-[11px] text-slate-600 self-center">
-                    Mỗi máy sẽ tự gắn tham số <code class="bg-white px-1.5 py-0.5 rounded border border-sky-200 font-bold text-vtb-blue">?atm=82000001</code>
-                </span>
-            </div>
+        <label for="hubSelect">Chọn đơn vị / đầu mối tiếp nhận</label>
+        <select id="hubSelect"></select>
+
+        <div style="margin-top: 10px;">
+          <label for="zaloLinkInput">Đường dẫn nhóm Zalo của đầu mối</label>
+          <input id="zaloLinkInput" type="text" placeholder="https://zalo.me/g/..." />
         </div>
 
-        <!-- 7 Hubs Configuration Table -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex items-center justify-between">
-                <h2 class="text-sm font-bold text-slate-800">1. Cấu hình 7 đầu mối tiếp nhận (19 máy Hội sở + 6 máy PGD)</h2>
-                <span class="text-xs font-semibold text-vtb-blue">7 đầu mối</span>
-            </div>
-            <div class="p-4 grid grid-cols-1 md:grid-cols-2 gap-3.5" id="hubs-config-container">
-                <!-- Populated by JS -->
-            </div>
-        </section>
+        <div style="margin-top: 10px;">
+          <label for="hubPhoneInput">Số điện thoại hỗ trợ trực tiếp của đầu mối</label>
+          <input id="hubPhoneInput" type="text" placeholder="Ví dụ: 0292 382 0875" />
+        </div>
 
-        <!-- 25 ATM Machines QR List -->
-        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-            <div class="bg-slate-50 px-4 py-3 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h2 class="text-sm font-bold text-slate-800">2. Danh sách 25 Máy ATM & Tải Mã QR In Tem</h2>
-                    <p class="text-[11px] text-slate-500">Bấm "Tải ảnh QR" để lấy file PNG sắc nét chèn vào mẫu tem VietinBank.</p>
-                </div>
-                <div class="relative w-full sm:w-64">
-                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="admin-search" oninput="renderAtmAdminList()" placeholder="Tìm số máy hoặc địa điểm..." class="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-vtb-blue">
-                </div>
-            </div>
+        <div style="margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap;">
+          <button id="saveHubBtn" type="button" class="btn-secondary">Lưu cấu hình đầu mối</button>
+          <button id="resetHubBtn" type="button" class="btn-secondary">Khôi phục mặc định</button>
+        </div>
+        <div id="adminStatus" class="status-note"></div>
+      </div>
 
-            <div class="p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" id="atm-qr-grid">
-                <!-- Populated by JS -->
-            </div>
-        </section>
-    </main>
+      <div class="card">
+        <div class="step-title">Danh sách 25 mã QR theo từng số máy ATM</div>
+        <p class="atm-sub">Mỗi mã QR gắn tham số <code>?atm=&lt;số máy&gt;</code> trỏ tới trang hỗ trợ của Chi nhánh Cần Thơ.</p>
+        <div id="qrList" class="qr-grid"></div>
+      </div>
+    </div>
 
-    <!-- Footer -->
-    <footer class="max-w-3xl mx-auto px-4 py-5 text-center text-[11px] text-slate-500">
-        <p class="font-semibold text-slate-600">Ngân hàng TMCP Công Thương Việt Nam - Chi nhánh Cần Thơ</p>
-        <p class="mt-0.5">Số 09 Phan Đình Phùng, Phường Ninh Kiều, TP. Cần Thơ • Tổng đài 24/7: 1900 558 868</p>
-    </footer>
+    <div class="footer">
+      Ngân hàng TMCP Công Thương Việt Nam - Chi nhánh Cần Thơ<br />
+      Địa chỉ: Số 59-59A Phan Đình Phùng, Phường Ninh Kiều, TP. Cần Thơ
+    </div>
+  </div>
 
-    <script>
-        // ==========================================
-        // 1. DATA DEFINITIONS (7 HUBS & 25 ATMS)
-        // ==========================================
-        const DEFAULT_HUBS = {
-            'HS': {
-                id: 'HS',
-                name: 'Tổ trực ATM - Hội sở Chi nhánh',
-                shortName: 'Hội sở CN Cần Thơ',
-                machineCount: 19,
-                zaloUrl: 'https://zalo.me/g/u1zbqjrcazg4u68txjij',
-                hotlines: [
-                    { label: 'A. Quang (Kỹ thuật/ATM)', phone: '0939272868', display: '0939 272 868' },
-                    { label: 'A. Khả (Kỹ thuật/ATM)', phone: '0832798729', display: '0832 798 729' }
-                ]
-            },
-            'PGD_ANTHOI': {
-                id: 'PGD_ANTHOI',
-                name: 'PGD An Thới',
-                shortName: 'PGD An Thới',
-                machineCount: 1,
-                zaloUrl: 'https://zalo.me/g/u1zbqjrcazg4u68txjij',
-                hotlines: [
-                    { label: 'Hỗ trợ PGD An Thới', phone: '02923820875', display: '0292 382 0875' }
-                ]
-            },
-            'PGD_THOTNOT': {
-                id: 'PGD_THOTNOT',
-                name: 'PGD Thốt Nốt',
-                shortName: 'PGD Thốt Nốt',
-                machineCount: 1,
-                zaloUrl: 'https://zalo.me/g/u1zbqjrcazg4u68txjij',
-                hotlines: [
-                    { label: 'Hỗ trợ PGD Thốt Nốt', phone: '02923820875', display: '0292 382 0875' }
-                ]
-            },
-            'PGD_PHONGDIEN': {
-                id: 'PGD_PHONGDIEN',
-                name: 'PGD Phong Điền',
-                shortName: 'PGD Phong Điền',
-                machineCount: 1,
-                zaloUrl: 'https://zalo.me/g/u1zbqjrcazg4u68txjij',
-                hotlines: [
-                    { label: 'Hỗ trợ PGD Phong Điền', phone: '02923820875', display: '0292 382 0875' }
-                ]
-            },
-            'PGD_CAIRANG': {
-                id: 'PGD_CAIRANG',
-                name: 'PGD Cái Răng',
-                shortName: 'PGD Cái Răng',
-                machineCount: 1,
-                zaloUrl: 'https://zalo.me/g/u1zbqjrcazg4u68txjij',
-                hotlines: [
-                    { label: 'Hỗ trợ PGD Cái Răng', phone: '02923820875', display: '0292 382 0875' }
-                ]
-            },
-            'PGD_NINHKIEU': {
-                id: 'PGD_NINHKIEU',
-                name: 'PGD Ninh Kiều',
-                shortName: 'PGD Ninh Kiều',
-                machineCount: 1,
-                zaloUrl: 'https://zalo.me/g/u1zbqjrcazg4u68txjij',
-                hotlines: [
-                    { label: 'Hỗ trợ PGD Ninh Kiều', phone: '02923820875', display: '0292 382 0875' }
-                ]
-            },
-            'PGD_THANHCONG': {
-                id: 'PGD_THANHCONG',
-                name: 'PGD Thành Công',
-                shortName: 'PGD Thành Công',
-                machineCount: 1,
-                zaloUrl: 'https://zalo.me/g/u1zbqjrcazg4u68txjij',
-                hotlines: [
-                    { label: 'Hỗ trợ PGD Thành Công', phone: '02923820875', display: '0292 382 0875' }
-                ]
-            }
-        };
+  <script>
+    const FALLBACK_ZALO_LINK = "https://zalo.me/g/u1zbqjrcazg4u68txjij";
+    const STORAGE_KEY = "vtbcanthe_atm_hubs_v7";
 
-        const ATM_LIST = [
-            { id: '82000001', location: 'Cổng C Đại học Cần Thơ', hub: 'HS' },
-            { id: '82000002', location: 'Hội sở chi nhánh Cần Thơ', hub: 'HS' },
-            { id: '82000003', location: 'Hội sở chi nhánh Cần Thơ', hub: 'HS' },
-            { id: '82000007', location: 'Trường Đại học Nam Cần Thơ', hub: 'HS' },
-            { id: '82000010', location: 'Trường Đại học Kỹ thuật công nghệ Cần Thơ', hub: 'HS' },
-            { id: '82000011', location: 'Trường Cao đẳng nghề Cần Thơ', hub: 'HS' },
-            { id: '82000012', location: 'Số 09 Phan Đình Phùng', hub: 'HS' },
-            { id: '82000013', location: 'Công ty Kwong Lung Meko', hub: 'HS' },
-            { id: '82000015', location: 'Phòng giao dịch An Thới', hub: 'PGD_ANTHOI' },
-            { id: '82000016', location: 'Phòng giao dịch Thốt Nốt', hub: 'PGD_THOTNOT' },
-            { id: '82000017', location: 'Phòng giao dịch Phong Điền', hub: 'PGD_PHONGDIEN' },
-            { id: '82000018', location: 'Trường Đại học Tây Đô', hub: 'HS' },
-            { id: '82000019', location: 'Bệnh viện Đại học Nam Cần Thơ', hub: 'HS' },
-            { id: '82000020', location: 'Công ty Minh Phú Hậu Giang', hub: 'HS' },
-            { id: '82000021', location: 'Công ty Minh Phú Hậu Giang', hub: 'HS' },
-            { id: '82000022', location: 'Bệnh viện Ung Bướu Cần Thơ', hub: 'HS' },
-            { id: '82000023', location: 'Siêu thị MM Mega Market Hưng Lợi', hub: 'HS' },
-            { id: '82000024', location: 'Bệnh viện Đa khoa TP. Cần Thơ', hub: 'HS' },
-            { id: '82000025', location: 'Bệnh viện Đa khoa Trung ương Cần Thơ', hub: 'HS' },
-            { id: '82000026', location: 'Bệnh viện Phụ sản Cần Thơ', hub: 'HS' },
-            { id: '82000027', location: 'Công ty Minh Phú Hậu Giang', hub: 'HS' },
-            { id: '82000028', location: 'Phòng giao dịch Cái Răng', hub: 'PGD_CAIRANG' },
-            { id: '82000029', location: 'Phòng giao dịch Ninh Kiều', hub: 'PGD_NINHKIEU' },
-            { id: '82000030', location: 'Phòng giao dịch Thành Công', hub: 'PGD_THANHCONG' },
-            { id: '82040001', location: 'Hội sở chi nhánh Cần Thơ', hub: 'HS' }
-        ];
+    const GOOGLE_FORM_CONFIG = {
+      enabled: true,
+      actionUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfKMFuMtO0SR-RziYfGsCDE_gWQVavajEW3rRvqGh72WFCy-A/formResponse",
+      entries: {
+        atmId: "entry.194778995",
+        location: "entry.201595226",
+        hubName: "entry.1686911065",
+        issue: "entry.1021715573",
+        occurredAt: "entry.690232786",
+        phone: "entry.286158157"
+      }
+    };
 
-        // ==========================================
-        // 2. APPLICATION STATE
-        // ==========================================
-        let hubsData = loadHubsFromStorage();
-        let selectedAtmId = '82000001';
-        let selectedIssue = 'Nuốt thẻ / Thẻ bị giữ lại trong máy';
+    const DEFAULT_HUBS = {
+      "Hội sở": { name: "Hội sở Chi nhánh Cần Thơ", zalo: FALLBACK_ZALO_LINK, phone: "" },
+      "PGD Ninh Kiều": { name: "Phòng giao dịch Ninh Kiều", zalo: "https://zalo.me/g/oot02i5xkqpizkbqnzpj", phone: "" },
+      "PGD Phong Điền": { name: "Phòng giao dịch Phong Điền", zalo: "https://zalo.me/g/lp0wqc9aigaf0s0stysu", phone: "" },
+      "PGD Thốt Nốt": { name: "Phòng giao dịch Thốt Nốt", zalo: "https://zalo.me/g/cuzw8npxtzxtrvshzw7v", phone: "" },
+      "PGD An Thới": { name: "Phòng giao dịch An Thới", zalo: "https://zalo.me/g/zklg2kvaykihtgxp9er9", phone: "" },
+      "PGD Cái Răng": { name: "Phòng giao dịch Cái Răng", zalo: "https://zalo.me/g/1jjvhceeezslrbx7chkb", phone: "" },
+      "PGD Thành Công": { name: "Phòng giao dịch Thành Công", zalo: "https://zalo.me/g/bmybpj8adq9qxmttxm9h", phone: "" }
+    };
 
-        function loadHubsFromStorage() {
-            try {
-                const saved = localStorage.getItem('vtb_ct_atm_hubs_v1');
-                if (saved) {
-                    return JSON.parse(saved);
-                }
-            } catch (e) {
-                console.warn('Could not read localStorage:', e);
-            }
-            return JSON.parse(JSON.stringify(DEFAULT_HUBS));
+    const ATM_LIST = [
+      { id: "82000001", location: "Cổng C Đại học Cần Thơ", hub: "Hội sở" },
+      { id: "82000002", location: "Hội sở chi nhánh Cần Thơ", hub: "Hội sở" },
+      { id: "82000003", location: "Hội sở chi nhánh Cần Thơ", hub: "Hội sở" },
+      { id: "82000007", location: "Trường Đại học Nam Cần Thơ", hub: "Hội sở" },
+      { id: "82000010", location: "Trường Đại học Kỹ thuật công nghệ Cần Thơ", hub: "Hội sở" },
+      { id: "82000011", location: "Trường Cao đẳng nghề Cần Thơ", hub: "Hội sở" },
+      { id: "82000012", location: "Số 09 Phan Đình Phùng", hub: "Hội sở" },
+      { id: "82000013", location: "Công ty Kwong Lung Meko", hub: "Hội sở" },
+      { id: "82000015", location: "Phòng giao dịch An Thới", hub: "PGD An Thới" },
+      { id: "82000016", location: "Phòng giao dịch Thốt Nốt", hub: "PGD Thốt Nốt" },
+      { id: "82000017", location: "Phòng giao dịch Phong Điền", hub: "PGD Phong Điền" },
+      { id: "82000018", location: "Trường Đại học Tây Đô", hub: "Hội sở" },
+      { id: "82000019", location: "Bệnh viện Đại học Nam Cần Thơ", hub: "Hội sở" },
+      { id: "82000020", location: "Công ty Minh Phú Hậu Giang", hub: "Hội sở" },
+      { id: "82000021", location: "Công ty Minh Phú Hậu Giang", hub: "Hội sở" },
+      { id: "82000022", location: "Bệnh viện Ung Bướu Cần Thơ", hub: "Hội sở" },
+      { id: "82000023", location: "Siêu thị MM Mega Market Hưng Lợi", hub: "Hội sở" },
+      { id: "82000024", location: "Bệnh viện Đa khoa TP. Cần Thơ", hub: "Hội sở" },
+      { id: "82000025", location: "Bệnh viện Đa khoa Trung ương Cần Thơ", hub: "Hội sở" },
+      { id: "82000026", location: "Bệnh viện phụ sản Cần Thơ", hub: "Hội sở" },
+      { id: "82000027", location: "Công ty Minh Phú Hậu Giang", hub: "Hội sở" },
+      { id: "82000028", location: "Phòng giao dịch Cái Răng", hub: "PGD Cái Răng" },
+      { id: "82000029", location: "Phòng giao dịch Ninh Kiều", hub: "PGD Ninh Kiều" },
+      { id: "82000030", location: "Phòng giao dịch Thành Công", hub: "PGD Thành Công" },
+      { id: "82040001", location: "Hội sở chi nhánh Cần Thơ", hub: "Hội sở" }
+    ];
+
+    const ISSUES = [
+      "Nuốt thẻ / Thẻ bị giữ lại trong máy",
+      "Máy không trả tiền nhưng đã trừ tiền",
+      "Không in hoá đơn",
+      "Máy ngừng phục vụ / Lỗi giao dịch khác"
+    ];
+
+    function loadHubs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_HUBS);
+        const parsed = JSON.parse(raw);
+        const merged = structuredClone(DEFAULT_HUBS);
+        for (const key of Object.keys(merged)) {
+          if (parsed[key]) {
+            merged[key] = { ...merged[key], ...parsed[key] };
+          }
         }
+        return merged;
+      } catch (e) {
+        return structuredClone(DEFAULT_HUBS);
+      }
+    }
 
-        // ==========================================
-        // 3. INITIALIZATION
-        // ==========================================
-        window.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+    let hubsConfig = loadHubs();
+    let selectedIssue = ISSUES[0];
 
-            // Set default current time
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-            const mo = String(now.getMonth() + 1).padStart(2, '0');
-            const yyyy = now.getFullYear();
-            document.getElementById('incident-time').value = `${hh}:${mm} ngày ${dd}/${mo}/${yyyy}`;
+    function getRequestedAtmId() {
+      const params = new URLSearchParams(window.location.search);
+      const rawAtm = params.get("atm");
+      return rawAtm ? rawAtm.trim() : "82000001";
+    }
 
-            // Populate ATM dropdown
-            const selectEl = document.getElementById('atm-select');
-            ATM_LIST.forEach(atm => {
-                const opt = document.createElement('option');
-                opt.value = atm.id;
-                opt.textContent = `${atm.id} — ${atm.location}`;
-                selectEl.appendChild(opt);
-            });
+    function resolveAtmInfo() {
+      const requestedId = getRequestedAtmId();
+      const found = ATM_LIST.find((item) => item.id === requestedId);
+      if (found) {
+        return { ...found, isUnknown: false, requestedId };
+      }
+      const fallback = ATM_LIST[0];
+      return {
+        ...fallback,
+        isUnknown: true,
+        requestedId
+      };
+    }
 
-            // Read ?atm= parameter from URL
-            const params = new URLSearchParams(window.location.search);
-            const urlAtm = params.get('atm');
-            if (urlAtm && ATM_LIST.some(a => a.id === urlAtm.trim())) {
-                selectedAtmId = urlAtm.trim();
-            }
+    function formatNowVi() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mo = String(now.getMonth() + 1).padStart(2, "0");
+      const yyyy = now.getFullYear();
+      return `${hh}:${mm} ngày ${dd}/${mo}/${yyyy}`;
+    }
 
-            // Set default base URL for QR generator
-            const currentUrl = window.location.href.split('?')[0];
-            document.getElementById('base-url-input').value = currentUrl.startsWith('http')
-                ? currentUrl
-                : 'https://hotro-atm-vtb-cantho.vn/';
+    function getHubZaloUrl(hubObj) {
+      const customLink = (hubObj && hubObj.zalo ? hubObj.zalo : "").trim();
+      return customLink || FALLBACK_ZALO_LINK;
+    }
 
-            // Apply initial ATM selection
-            selectEl.value = selectedAtmId;
-            handleAtmChange(selectedAtmId, false);
+    function getReportPayload(atmInfo) {
+      const phoneVal = document.getElementById("phoneInput").value.trim() || "(Chưa nhập SĐT)";
+      const hubObj = hubsConfig[atmInfo.hub] || DEFAULT_HUBS["Hội sở"];
+      return {
+        atmId: atmInfo.id,
+        location: atmInfo.location,
+        hubName: hubObj.name,
+        issue: selectedIssue,
+        occurredAt: formatNowVi(),
+        phone: phoneVal,
+        zaloUrl: getHubZaloUrl(hubObj)
+      };
+    }
 
-            // Render Admin views
-            renderHubsConfig();
-            renderAtmAdminList();
+    function buildMessageFromPayload(payload) {
+      return [
+        "HỖ TRỢ SỰ CỐ ATM - VIETINBANK CẦN THƠ",
+        `• Số máy ATM: ${payload.atmId}`,
+        `• Địa điểm: ${payload.location}`,
+        `• Đầu mối tiếp nhận: ${payload.hubName}`,
+        `• Sự cố gặp phải: ${payload.issue}`,
+        `• Thời gian xảy ra: ${payload.occurredAt}`,
+        `• SĐT liên hệ: ${payload.phone}`
+      ].join("\n");
+    }
+
+    function buildMessage(atmInfo) {
+      return buildMessageFromPayload(getReportPayload(atmInfo));
+    }
+
+    function submitSilentGoogleForm(payload) {
+      if (!GOOGLE_FORM_CONFIG.enabled || !GOOGLE_FORM_CONFIG.actionUrl) return;
+
+      const formData = new URLSearchParams();
+      const { entries } = GOOGLE_FORM_CONFIG;
+      formData.append(entries.atmId, payload.atmId);
+      formData.append(entries.location, payload.location);
+      formData.append(entries.hubName, payload.hubName);
+      formData.append(entries.issue, payload.issue);
+      formData.append(entries.occurredAt, payload.occurredAt);
+      formData.append(entries.phone, payload.phone);
+
+      try {
+        fetch(GOOGLE_FORM_CONFIG.actionUrl, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+          },
+          body: formData.toString()
         });
+      } catch (e) {
+        // Không làm gián đoạn luồng mở Zalo của khách
+      }
+    }
 
-        // ==========================================
-        // 4. CUSTOMER PORTAL LOGIC
-        // ==========================================
-        function handleAtmChange(atmId, updateUrl = true) {
-            const atm = ATM_LIST.find(item => item.id === atmId) || ATM_LIST[0];
-            selectedAtmId = atm.id;
-            const hub = hubsData[atm.hub] || hubsData['HS'];
+    function renderCustomerView() {
+      const atmInfo = resolveAtmInfo();
+      const hubObj = hubsConfig[atmInfo.hub] || DEFAULT_HUBS["Hội sở"];
 
-            // Update DOM display
-            document.getElementById('display-atm-id').textContent = atm.id;
-            document.getElementById('display-atm-location').textContent = atm.location;
-            document.getElementById('display-hub-name').textContent = hub.name;
-            document.getElementById('badge-unit').textContent = hub.shortName;
+      document.getElementById("atmBadge").textContent = `Số máy ATM: ${atmInfo.id}`;
+      document.getElementById("atmLocation").textContent = atmInfo.location;
+      document.getElementById("atmHubText").textContent = `Đơn vị tiếp nhận: ${hubObj.name}`;
 
-            // Update URL query without reloading page
-            if (updateUrl && window.history && window.history.replaceState) {
-                try {
-                    const newUrl = new URL(window.location.href);
-                    newUrl.searchParams.set('atm', atm.id);
-                    window.history.replaceState({}, '', newUrl);
-                } catch (e) {
-                    // Ignore in restricted iframe origins
-                }
-            }
+      const warnEl = document.getElementById("atmWarningNote");
+      if (atmInfo.isUnknown) {
+        warnEl.textContent = `Mã "${atmInfo.requestedId}" chưa có trong danh sách 25 máy ATM. Đang hiển thị máy mặc định ${atmInfo.id}.`;
+        warnEl.classList.remove("hidden");
+      } else {
+        warnEl.classList.add("hidden");
+      }
 
-            renderHotlines(hub);
-            updateMessagePreview();
+      const issueListEl = document.getElementById("issueList");
+      issueListEl.innerHTML = "";
+      ISSUES.forEach((issue) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "issue-btn" + (issue === selectedIssue ? " active" : "");
+        btn.textContent = issue;
+        btn.addEventListener("click", () => {
+          selectedIssue = issue;
+          renderCustomerView();
+        });
+        issueListEl.appendChild(btn);
+      });
+
+      document.getElementById("messagePreview").textContent = buildMessage(atmInfo);
+    }
+
+    function getBasePageUrl() {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+
+    function renderAdminView() {
+      const hubSelect = document.getElementById("hubSelect");
+      const currentHubKey = hubSelect.value || Object.keys(hubsConfig)[0];
+
+      hubSelect.innerHTML = "";
+      Object.entries(hubsConfig).forEach(([key, val]) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = `${key} — ${val.name}`;
+        hubSelect.appendChild(opt);
+      });
+
+      hubSelect.value = hubsConfig[currentHubKey] ? currentHubKey : Object.keys(hubsConfig)[0];
+      syncHubFormFields();
+      renderAllQrCodes();
+    }
+
+    function syncHubFormFields() {
+      const key = document.getElementById("hubSelect").value;
+      const item = hubsConfig[key];
+      if (!item) return;
+      document.getElementById("zaloLinkInput").value = item.zalo || "";
+      document.getElementById("hubPhoneInput").value = item.phone || "";
+    }
+
+    function renderAllQrCodes() {
+      const qrListEl = document.getElementById("qrList");
+      qrListEl.innerHTML = "";
+      const baseUrl = getBasePageUrl();
+
+      ATM_LIST.forEach((atm, idx) => {
+        const targetUrl = `${baseUrl}?atm=${encodeURIComponent(atm.id)}`;
+        const card = document.createElement("div");
+        card.className = "qr-item";
+
+        const codeLabel = document.createElement("div");
+        codeLabel.className = "qr-code-label";
+        codeLabel.textContent = `${idx + 1}. Máy ${atm.id}`;
+
+        const locLabel = document.createElement("div");
+        locLabel.className = "qr-loc-label";
+        locLabel.textContent = atm.location;
+
+        const qrContainer = document.createElement("div");
+        qrContainer.className = "qr-box";
+
+        card.appendChild(codeLabel);
+        card.appendChild(locLabel);
+        card.appendChild(qrContainer);
+        qrListEl.appendChild(card);
+
+        if (typeof QRCode !== "undefined") {
+          new QRCode(qrContainer, {
+            text: targetUrl,
+            width: 128,
+            height: 128,
+            colorDark: "#003366",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
         }
+      });
+    }
 
-        function renderHotlines(hub) {
-            const container = document.getElementById('hotline-list');
-            container.innerHTML = '';
+    function updateRouteMode() {
+      const isAdmin = window.location.hash.trim().toLowerCase() === "#admin";
+      const customerEl = document.getElementById("customerView");
+      const adminEl = document.getElementById("adminView");
 
-            // Hub specific hotlines
-            hub.hotlines.forEach(item => {
-                const a = document.createElement('a');
-                a.href = `tel:${item.phone}`;
-                a.className = 'flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-vtb-light hover:border-vtb-blue/40 transition';
-                a.innerHTML = `
-                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                        <i data-lucide="phone" class="w-4 h-4"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-[11px] text-slate-500 truncate">${item.label}</div>
-                        <div class="text-xs font-extrabold text-slate-900">${item.display}</div>
-                    </div>
-                `;
-                container.appendChild(a);
-            });
+      if (isAdmin) {
+        customerEl.classList.add("hidden");
+        adminEl.classList.remove("hidden");
+        renderAdminView();
+      } else {
+        adminEl.classList.add("hidden");
+        customerEl.classList.remove("hidden");
+        renderCustomerView();
+      }
+    }
 
-            // Always include 24/7 National VietinBank Hotline
-            const globalHotline = document.createElement('a');
-            globalHotline.href = 'tel:1900558868';
-            globalHotline.className = 'flex items-center gap-2.5 p-3 rounded-xl border border-red-200 bg-red-50/60 hover:bg-red-50 transition';
-            globalHotline.innerHTML = `
-                <div class="w-8 h-8 rounded-lg bg-vtb-red text-white flex items-center justify-center shrink-0">
-                    <i data-lucide="headphones" class="w-4 h-4"></i>
-                </div>
-                <div class="min-w-0">
-                    <div class="text-[11px] text-vtb-red font-semibold truncate">Tổng đài VietinBank 24/7</div>
-                    <div class="text-xs font-extrabold text-slate-900">1900 558 868</div>
-                </div>
-            `;
-            container.appendChild(globalHotline);
+    document.getElementById("phoneInput").addEventListener("input", () => {
+      document.getElementById("messagePreview").textContent = buildMessage(resolveAtmInfo());
+    });
 
-            lucide.createIcons();
-        }
+    document.getElementById("sendZaloBtn").addEventListener("click", async () => {
+      const atmInfo = resolveAtmInfo();
+      const payload = getReportPayload(atmInfo);
+      const msg = buildMessageFromPayload(payload);
+      const statusEl = document.getElementById("actionStatus");
 
-        function selectIssue(issueText) {
-            selectedIssue = issueText;
-            const cards = document.querySelectorAll('.issue-card');
-            cards.forEach(card => {
-                const title = card.querySelector('.font-bold').textContent.trim();
-                const badge = card.querySelector('.check-badge');
-                if (
-                    (issueText.includes('Nuốt thẻ') && title.includes('Nuốt thẻ')) ||
-                    (issueText.includes('Rút tiền') && title.includes('Rút tiền')) ||
-                    (issueText.includes('Kẹt tiền') && title.includes('Kẹt tiền')) ||
-                    (issueText.includes('khác') && title.includes('khác'))
-                ) {
-                    card.classList.add('active');
-                    badge.classList.remove('opacity-0', 'scale-75');
-                } else {
-                    card.classList.remove('active');
-                    badge.classList.add('opacity-0', 'scale-75');
-                }
-            });
-            updateMessagePreview();
-        }
+      submitSilentGoogleForm(payload);
 
-        function buildFormattedMessage() {
-            const atm = ATM_LIST.find(item => item.id === selectedAtmId) || ATM_LIST[0];
-            const hub = hubsData[atm.hub] || hubsData['HS'];
-            const phone = document.getElementById('customer-phone').value.trim() || '(Chưa nhập SĐT)';
-            const time = document.getElementById('incident-time').value.trim() || '(Vừa xảy ra)';
-            const note = document.getElementById('customer-note').value.trim();
+      try {
+        await navigator.clipboard.writeText(msg);
+      } catch (err) {
+        // Bỏ qua nếu trình duyệt chặn ghi clipboard tự động
+      }
 
-            let msg = `[HỖ TRỢ SỰ CỐ ATM - VIETINBANK CN CẦN THƠ]\n`;
-            msg += `• Số máy ATM: ${atm.id}\n`;
-            msg += `• Địa điểm: ${atm.location}\n`;
-            msg += `• Đơn vị tiếp nhận: ${hub.name}\n`;
-            msg += `• Sự cố gặp phải: ${selectedIssue}\n`;
-            msg += `• Thời gian xảy ra: ${time}\n`;
-            msg += `• SĐT liên hệ: ${phone}`;
-            if (note) {
-                msg += `\n• Ghi chú: ${note}`;
-            }
-            return msg;
-        }
+      statusEl.textContent = "Đã sao chép nội dung và đang mở Zalo...";
+      window.open(payload.zaloUrl, "_blank", "noopener,noreferrer");
+    });
 
-        function updateMessagePreview() {
-            document.getElementById('message-preview').textContent = buildFormattedMessage();
-        }
+    document.getElementById("hubSelect").addEventListener("change", syncHubFormFields);
 
-        function copyTextToClipboard(text) {
-            const textarea = document.createElement('textarea');
-            textarea.value = text;
-            textarea.style.position = 'fixed';
-            textarea.style.left = '-9999px';
-            textarea.style.top = '0';
-            document.body.appendChild(textarea);
-            textarea.focus();
-            textarea.select();
-            let success = false;
-            try {
-                success = document.execCommand('copy');
-            } catch (err) {
-                console.error('Copy failed:', err);
-            }
-            document.body.removeChild(textarea);
-            return success;
-        }
+    document.getElementById("saveHubBtn").addEventListener("click", () => {
+      const key = document.getElementById("hubSelect").value;
+      const zaloVal = document.getElementById("zaloLinkInput").value.trim();
+      const phoneVal = document.getElementById("hubPhoneInput").value.trim();
 
-        function copyOnly() {
-            const msg = buildFormattedMessage();
-            const ok = copyTextToClipboard(msg);
-            if (ok) {
-                showToast('Đã sao chép nội dung báo sự cố! Bạn có thể dán vào Zalo.');
-            } else {
-                showToast('Vui lòng bôi đen khung chữ trên để sao chép thủ công.', true);
-            }
-        }
+      hubsConfig[key] = {
+        ...hubsConfig[key],
+        zalo: zaloVal,
+        phone: phoneVal
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(hubsConfig));
+      document.getElementById("adminStatus").textContent = `Đã lưu cấu hình cho ${key}.`;
+    });
 
-        function copyAndOpenZalo() {
-            const phoneInput = document.getElementById('customer-phone');
-            const phoneVal = phoneInput.value.trim();
-            if (!phoneVal) {
-                phoneInput.focus();
-                phoneInput.classList.add('ring-2', 'ring-vtb-red', 'border-vtb-red');
-                setTimeout(() => phoneInput.classList.remove('ring-2', 'ring-vtb-red', 'border-vtb-red'), 2000);
-                showToast('Vui lòng nhập Số điện thoại để nhân viên liên hệ lại cho bạn!', true);
-                return;
-            }
+    document.getElementById("resetHubBtn").addEventListener("click", () => {
+      hubsConfig = structuredClone(DEFAULT_HUBS);
+      localStorage.removeItem(STORAGE_KEY);
+      syncHubFormFields();
+      document.getElementById("adminStatus").textContent = "Đã khôi phục cấu hình mặc định.";
+    });
 
-            const atm = ATM_LIST.find(item => item.id === selectedAtmId) || ATM_LIST[0];
-            const hub = hubsData[atm.hub] || hubsData['HS'];
-            const msg = buildFormattedMessage();
+    document.getElementById("exitAdminBtn").addEventListener("click", () => {
+      window.location.hash = "";
+    });
 
-            copyTextToClipboard(msg);
-            showToast('Đã sao chép nội dung! Đang chuyển sang Zalo...');
-
-            setTimeout(() => {
-                window.open(hub.zaloUrl, '_blank', 'noopener,noreferrer');
-            }, 650);
-        }
-
-        let toastTimer = null;
-        function showToast(message, isWarning = false) {
-            const toast = document.getElementById('toast');
-            const msgEl = document.getElementById('toast-message');
-            const iconWrap = document.getElementById('toast-icon');
-
-            msgEl.textContent = message;
-            if (isWarning) {
-                iconWrap.className = 'w-8 h-8 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center shrink-0';
-                iconWrap.innerHTML = '<i data-lucide="alert-circle" class="w-5 h-5"></i>';
-            } else {
-                iconWrap.className = 'w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0';
-                iconWrap.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i>';
-            }
-            lucide.createIcons();
-
-            toast.classList.remove('opacity-0', '-translate-y-4');
-            toast.classList.add('opacity-100', 'translate-y-0');
-
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.remove('opacity-100', 'translate-y-0');
-                toast.classList.add('opacity-0', '-translate-y-4');
-            }, 3500);
-        }
-
-        // ==========================================
-        // 5. ADMIN & QR GENERATOR LOGIC
-        // ==========================================
-        function switchMode(mode) {
-            const viewCust = document.getElementById('view-customer');
-            const viewAdmin = document.getElementById('view-admin');
-            const btnCust = document.getElementById('btn-tab-customer');
-            const btnAdmin = document.getElementById('btn-tab-admin');
-
-            if (mode === 'customer') {
-                viewCust.classList.remove('hidden');
-                viewAdmin.classList.add('hidden');
-                btnCust.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-vtb-dark shadow-sm flex items-center gap-1.5';
-                btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-sky-100 hover:text-white flex items-center gap-1.5';
-                handleAtmChange(selectedAtmId, false);
-            } else {
-                viewCust.classList.add('hidden');
-                viewAdmin.classList.remove('hidden');
-                btnAdmin.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-white text-vtb-dark shadow-sm flex items-center gap-1.5';
-                btnCust.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-sky-100 hover:text-white flex items-center gap-1.5';
-                renderAllQRCodes();
-            }
-        }
-
-        function renderHubsConfig() {
-            const container = document.getElementById('hubs-config-container');
-            container.innerHTML = '';
-
-            Object.values(hubsData).forEach(hub => {
-                const card = document.createElement('div');
-                card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2.5';
-                card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-xs text-vtb-dark">${hub.name}</span>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-vtb-light text-vtb-blue">
-                            ${hub.machineCount} máy ATM
-                        </span>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-medium text-slate-500 mb-1">Link Zalo (Group hoặc Zalo cá nhân trực ca):</label>
-                        <input type="url" data-hub-id="${hub.id}" value="${hub.zaloUrl}" class="hub-zalo-input w-full bg-white border border-slate-300 rounded-lg px-3 py-2 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-vtb-blue">
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        function saveHubConfigs() {
-            const inputs = document.querySelectorAll('.hub-zalo-input');
-            inputs.forEach(input => {
-                const hubId = input.getAttribute('data-hub-id');
-                const val = input.value.trim();
-                if (hubsData[hubId] && val) {
-                    hubsData[hubId].zaloUrl = val;
-                }
-            });
-            try {
-                localStorage.setItem('vtb_ct_atm_hubs_v1', JSON.stringify(hubsData));
-            } catch (e) {
-                console.warn('Could not save to localStorage:', e);
-            }
-            renderAtmAdminList();
-            showToast('Đã lưu cấu hình link Zalo cho 7 đầu mối!');
-        }
-
-        function resetHubConfigs() {
-            hubsData = JSON.parse(JSON.stringify(DEFAULT_HUBS));
-            try {
-                localStorage.removeItem('vtb_ct_atm_hubs_v1');
-            } catch (e) {}
-            renderHubsConfig();
-            renderAtmAdminList();
-            showToast('Đã khôi phục cấu hình mặc định ban đầu.');
-        }
-
-        function getAtmTargetUrl(atmId) {
-            let base = document.getElementById('base-url-input').value.trim();
-            if (!base) base = 'https://hotro-atm-vtb-cantho.vn/';
-            const separator = base.includes('?') ? '&' : '?';
-            return `${base}${separator}atm=${atmId}`;
-        }
-
-        function renderAtmAdminList() {
-            const grid = document.getElementById('atm-qr-grid');
-            const query = (document.getElementById('admin-search').value || '').toLowerCase().trim();
-            grid.innerHTML = '';
-
-            const filtered = ATM_LIST.filter(atm =>
-                atm.id.toLowerCase().includes(query) ||
-                atm.location.toLowerCase().includes(query) ||
-                hubsData[atm.hub].shortName.toLowerCase().includes(query)
-            );
-
-            filtered.forEach(atm => {
-                const hub = hubsData[atm.hub];
-                const fullUrl = getAtmTargetUrl(atm.id);
-
-                const item = document.createElement('div');
-                item.className = 'border border-slate-200 rounded-2xl p-3.5 bg-white flex flex-col justify-between gap-3 hover:border-vtb-blue/40 transition shadow-sm';
-                item.innerHTML = `
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="inline-flex items-center gap-1.5">
-                                <span class="text-sm font-extrabold text-vtb-dark">${atm.id}</span>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${atm.hub === 'HS' ? 'bg-sky-100 text-vtb-blue' : 'bg-amber-100 text-amber-800'}">
-                                    ${hub.shortName}
-                                </span>
-                            </div>
-                            <p class="text-xs font-medium text-slate-700 mt-1 line-clamp-2">${atm.location}</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
-                        <div id="qr-box-${atm.id}" class="w-24 h-24 bg-white p-1.5 rounded-lg border border-slate-200 shrink-0 flex items-center justify-center"></div>
-                        <div class="min-w-0 flex-1 space-y-1.5">
-                            <div class="text-[10px] text-slate-400 font-semibold uppercase">Link trong QR:</div>
-                            <div class="text-[11px] font-mono text-slate-600 break-all line-clamp-2">${fullUrl}</div>
-                            <div class="flex flex-wrap gap-1.5 pt-1">
-                                <button type="button" onclick="downloadQR('${atm.id}', '${atm.location}')" class="px-2.5 py-1.5 rounded-lg bg-vtb-blue hover:bg-vtb-dark text-white text-[11px] font-bold flex items-center gap-1 transition">
-                                    <i data-lucide="download" class="w-3 h-3"></i>
-                                    <span>Tải QR</span>
-                                </button>
-                                <button type="button" onclick="previewCustomerAtm('${atm.id}')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-[11px] font-semibold transition">
-                                    Mở thử
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                grid.appendChild(item);
-            });
-
-            lucide.createIcons();
-            renderAllQRCodes(filtered);
-        }
-
-        function renderAllQRCodes(list = ATM_LIST) {
-            list.forEach(atm => {
-                const box = document.getElementById(`qr-box-${atm.id}`);
-                if (!box) return;
-                box.innerHTML = '';
-                const url = getAtmTargetUrl(atm.id);
-                new QRCode(box, {
-                    text: url,
-                    width: 256,
-                    height: 256,
-                    colorDark: '#000000',
-                    colorLight: '#ffffff',
-                    correctLevel: QRCode.CorrectLevel.H
-                });
-                // Scale rendered img/canvas cleanly inside the 96x96 preview box
-                const img = box.querySelector('img');
-                const canvas = box.querySelector('canvas');
-                if (img) {
-                    img.style.width = '100%';
-                    img.style.height = '100%';
-                }
-                if (canvas) {
-                    canvas.style.width = '100%';
-                    canvas.style.height = '100%';
-                }
-            });
-        }
-
-        function downloadQR(atmId, location) {
-            const box = document.getElementById(`qr-box-${atmId}`);
-            if (!box) return;
-            const canvas = box.querySelector('canvas');
-            const img = box.querySelector('img');
-
-            // Create a high-res canvas with white quiet zone padding for clean printing
-            const exportCanvas = document.createElement('canvas');
-            const size = 400;
-            const pad = 28;
-            exportCanvas.width = size;
-            exportCanvas.height = size;
-            const ctx = exportCanvas.getContext('2d');
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.fillRect(0, 0, size, size);
-
-            if (canvas) {
-                ctx.drawImage(canvas, pad, pad, size - pad * 2, size - pad * 2);
-            } else if (img) {
-                ctx.drawImage(img, pad, pad, size - pad * 2, size - pad * 2);
-            }
-
-            const link = document.createElement('a');
-            link.download = `QR_ATM_${atmId}_VietinBank_CanTho.png`;
-            link.href = exportCanvas.toDataURL('image/png');
-            link.click();
-
-            showToast(`Đã tải mã QR máy ${atmId} (${location})`);
-        }
-
-        function previewCustomerAtm(atmId) {
-            document.getElementById('atm-select').value = atmId;
-            handleAtmChange(atmId, true);
-            switchMode('customer');
-        }
-    </script>
+    window.addEventListener("DOMContentLoaded", updateRouteMode);
+    window.addEventListener("hashchange", updateRouteMode);
+  </script>
 </body>
 </html>
